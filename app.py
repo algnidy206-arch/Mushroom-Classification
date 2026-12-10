@@ -408,6 +408,92 @@ def render_dictionary(encoders: dict):
                 st.divider()
 
 
+# ----------------------------- Main selection page -----------------------------
+# Keep the existing Mushroom Classification code below unchanged.
+if "app_page" not in st.session_state:
+    st.session_state["app_page"] = "home"
+
+if st.session_state["app_page"] == "home":
+    st.markdown(
+        """
+        <style>
+        .home-wrap { direction: rtl; text-align: right; }
+        .home-hero {
+            background: linear-gradient(120deg, rgba(31,91,65,.97), rgba(18,49,39,.98));
+            border: 1px solid rgba(153,219,176,.25); border-radius: 26px;
+            padding: clamp(24px, 4vw, 42px); margin: 12px 0 26px;
+            box-shadow: 0 18px 55px rgba(0,0,0,.22);
+        }
+        .home-hero .eyebrow { color: #b8e8c7; font-size: .88rem; font-weight: 800; letter-spacing: .08em; }
+        .home-hero h1 { color: #fff; font-size: clamp(2rem, 5vw, 3.1rem); font-weight: 800; margin: 8px 0; }
+        .home-hero p { color: #d6e9dc; font-size: 1.02rem; line-height: 1.9; margin: 0; }
+        .home-card {
+            min-height: 220px; height: 100%; box-sizing: border-box;
+            background: rgba(18,45,36,.78); border: 1px solid rgba(157,207,174,.2);
+            border-radius: 22px; padding: 25px; margin-bottom: 12px;
+            transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+        }
+        .home-card:hover { transform: translateY(-4px); border-color: rgba(120,214,154,.65); box-shadow: 0 14px 32px rgba(0,0,0,.2); }
+        .home-card h2 { color: #f3fff6; font-size: 1.35rem; margin: 12px 0 8px; }
+        .home-card p { color: #b9d4c2; line-height: 1.85; margin-bottom: 15px; }
+        .home-icon { font-size: 2.2rem; }
+        .home-status { display: inline-block; padding: 5px 11px; border-radius: 999px; font-size: .78rem; font-weight: 800; }
+        .home-status.available { background: rgba(120,214,154,.15); color: #9ce9b5; border: 1px solid rgba(120,214,154,.35); }
+        .home-status.soon { background: rgba(238,195,90,.12); color: #f2d58c; border: 1px solid rgba(238,195,90,.3); }
+        .home-foot { color: #88a997; text-align: center; margin-top: 28px; font-size: .82rem; }
+        @media (max-width: 640px) { .home-card { min-height: 190px; padding: 20px; } }
+        </style>
+        <div class="home-wrap">
+          <section class="home-hero">
+            <div class="eyebrow">MACHINE LEARNING · PROJECT HUB</div>
+            <h1>مرحبًا بك في منصة التصنيف الذكي</h1>
+            <p>اختر التطبيق الذي تريد استخدامه. يمكنك البدء بتصنيف الفطر الآن، أو استكشاف ميزة توقع نضج الفاكهة عند إتاحتها مستقبلًا.</p>
+          </section>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    mushroom_col, fruit_col = st.columns(2, gap="large")
+
+    with mushroom_col:
+        st.markdown(
+            """
+            <div class="home-card" dir="rtl">
+              <div class="home-icon">🍄</div>
+              <span class="home-status available">متاح الآن · AVAILABLE</span>
+              <h2>Mushroom Classification</h2>
+              <p>أدخل الخصائص الوصفية لعينة الفطر، واستعرض الفئة التي يتوقعها نموذج التصنيف، مع شرح الخصائص والرموز.</p>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+        if st.button("فتح نظام تصنيف الفطر ←", key="open_mushroom_system", use_container_width=True):
+            st.session_state["app_page"] = "mushroom"
+            st.rerun()
+
+    with fruit_col:
+        st.markdown(
+            """
+            <div class="home-card" dir="rtl">
+              <div class="home-icon">🍎</div>
+              <span class="home-status soon">قريبًا · COMING SOON</span>
+              <h2>Fruit Ripeness Prediction</h2>
+              <p>ميزة مستقبلية تهدف إلى توقع درجة نضج الفاكهة. لم يتم تنفيذ هذه الخاصية بعد، وستكون متاحة في تحديث لاحق.</p>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+        st.button("Coming Soon", key="fruit_coming_soon", disabled=True, use_container_width=True)
+
+    st.markdown('<div class="home-foot">Machine Learning Project · اختر إحدى الخدمات للمتابعة</div>', unsafe_allow_html=True)
+    st.stop()
+
+# Small navigation control; the original classification interface below remains intact.
+if st.button("← العودة إلى الصفحة الرئيسية", key="back_to_main_selection"):
+    st.session_state["app_page"] = "home"
+    st.rerun()
+
 # ----------------------------- Load project files -----------------------------
 try:
     model, scaler, encoders = load_artifacts()
